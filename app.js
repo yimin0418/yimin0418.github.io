@@ -24,46 +24,46 @@
     arrowUpRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`,
   };
 
-  // Bespoke theme-adaptive schematic SVG diagrams for research placeholders (zero external assets).
+  // Bespoke monochrome schematic SVG diagrams for research placeholders (zero external assets).
   const DIAGRAMS = {
     video: () => `
       <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
         <rect x="14" y="20" width="36" height="28" rx="5" stroke="var(--separator)" stroke-width="1.4" fill="var(--bg-cell)"/>
-        <rect x="62" y="20" width="36" height="28" rx="5" stroke="var(--accent)" stroke-width="1.6" fill="var(--accent-soft)"/>
+        <rect x="62" y="20" width="36" height="28" rx="5" stroke="var(--label)" stroke-width="1.6" fill="var(--accent-soft)"/>
         <rect x="110" y="20" width="36" height="28" rx="5" stroke="var(--separator)" stroke-width="1.4" fill="var(--bg-cell)"/>
-        <circle cx="80" cy="34" r="5" fill="var(--accent)"/>
-        <circle cx="32" cy="34" r="3" fill="var(--label-3)"/>
-        <circle cx="128" cy="34" r="3" fill="var(--label-3)"/>
+        <circle cx="80" cy="34" r="4.8" fill="var(--label)"/>
+        <circle cx="32" cy="34" r="2.8" fill="var(--label-3)"/>
+        <circle cx="128" cy="34" r="2.8" fill="var(--label-3)"/>
         <path d="M22 72 H138" stroke="var(--separator)" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M32 48 C32 62, 72 60, 80 72" stroke="var(--orbit-2)" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <path d="M80 48 V72" stroke="var(--accent)" stroke-width="1.8"/>
-        <path d="M128 48 C128 62, 88 60, 80 72" stroke="var(--orbit-3)" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <rect x="52" y="84" width="56" height="16" rx="8" fill="var(--bg-cell)" stroke="var(--accent)" stroke-width="1.4"/>
-        <circle cx="64" cy="92" r="2.5" fill="var(--accent)"/>
+        <path d="M32 48 C32 62, 72 60, 80 72" stroke="var(--label-2)" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <path d="M80 48 V72" stroke="var(--label)" stroke-width="1.8"/>
+        <path d="M128 48 C128 62, 88 60, 80 72" stroke="var(--label-2)" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <rect x="52" y="84" width="56" height="16" rx="8" fill="var(--bg-cell)" stroke="var(--label)" stroke-width="1.4"/>
+        <circle cx="64" cy="92" r="2.5" fill="var(--label)"/>
         <path d="M72 92 H98" stroke="var(--label-2)" stroke-width="1.5" stroke-linecap="round"/>
       </svg>`,
     rsi: () => `
       <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
         <circle cx="80" cy="60" r="36" stroke="var(--separator)" stroke-width="1.3" stroke-dasharray="3 4"/>
-        <path d="M80 24 A36 36 0 0 1 114 72" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round"/>
-        <path d="M108 82 A36 36 0 0 1 48 76" stroke="var(--orbit-2)" stroke-width="1.7" stroke-linecap="round"/>
-        <path d="M45 64 A36 36 0 0 1 70 26" stroke="var(--orbit-3)" stroke-width="1.7" stroke-linecap="round"/>
-        <circle cx="80" cy="24" r="5" fill="var(--bg-cell)" stroke="var(--accent)" stroke-width="1.8"/>
-        <circle cx="111" cy="77" r="5" fill="var(--bg-cell)" stroke="var(--orbit-2)" stroke-width="1.8"/>
-        <circle cx="46" cy="70" r="5" fill="var(--bg-cell)" stroke="var(--orbit-3)" stroke-width="1.8"/>
-        <circle cx="80" cy="60" r="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
-        <circle cx="80" cy="60" r="3.2" fill="var(--accent)"/>
+        <path d="M80 24 A36 36 0 0 1 114 72" stroke="var(--label)" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M108 82 A36 36 0 0 1 48 76" stroke="var(--label-2)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M45 64 A36 36 0 0 1 70 26" stroke="var(--label-3)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="80" cy="24" r="4.8" fill="var(--bg-cell)" stroke="var(--label)" stroke-width="1.8"/>
+        <circle cx="111" cy="77" r="4.8" fill="var(--bg-cell)" stroke="var(--label-2)" stroke-width="1.7"/>
+        <circle cx="46" cy="70" r="4.8" fill="var(--bg-cell)" stroke="var(--label-3)" stroke-width="1.7"/>
+        <circle cx="80" cy="60" r="10" fill="var(--accent-soft)" stroke="var(--label)" stroke-width="1.3"/>
+        <circle cx="80" cy="60" r="3" fill="var(--label)"/>
       </svg>`,
     curve: () => `
       <svg viewBox="0 0 160 120" fill="none" aria-hidden="true">
         <line x1="20" y1="92" x2="140" y2="92" stroke="var(--separator)" stroke-width="1.3"/>
         <line x1="20" y1="62" x2="140" y2="62" stroke="var(--separator)" stroke-width="1" stroke-dasharray="2 4"/>
         <line x1="20" y1="32" x2="140" y2="32" stroke="var(--separator)" stroke-width="1" stroke-dasharray="2 4"/>
-        <path d="M22 92 H44 V78 H68 V66 H94 V48 H118 V34 H136" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 92 H44 V78 H68 V66 H94 V48 H118 V34 H136" stroke="var(--label)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="136" cy="34" r="5.2" fill="var(--bg-cell)"/>
-        <circle cx="136" cy="34" r="3.4" fill="var(--accent)"/>
-        <circle cx="68" cy="66" r="2.6" fill="var(--orbit-2)"/>
-        <circle cx="94" cy="48" r="2.6" fill="var(--orbit-3)"/>
+        <circle cx="136" cy="34" r="3.4" fill="var(--label)"/>
+        <circle cx="68" cy="66" r="2.5" fill="var(--label-2)"/>
+        <circle cx="94" cy="48" r="2.5" fill="var(--label-2)"/>
       </svg>`,
   };
 

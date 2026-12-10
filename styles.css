@@ -1,10 +1,10 @@
 /*
  * Yimin Wang — Personal Academic Homepage Stylesheet
- * Grounded in Apple Human Interface Guidelines & aligned with @yimin0418 GitHub Profile tokens.
- * Verified with WCAG 2.x contrast >= 4.5:1 across light and dark appearances.
+ * Grounded in Apple Human Interface Guidelines — pure monochrome editorial palette.
+ * Verified with WCAG 2.x contrast >= 4.5:1.
  */
 
-/* ---------- Semantic Tokens: Light Appearance (Default) ---------- */
+/* ---------- Semantic Tokens: Light Monochrome Appearance (Default) ---------- */
 :root {
   color-scheme: light;
 
@@ -16,32 +16,27 @@
   --bg-elevated: #f2f2f7;           /* opaque fallback when Reduce Transparency is on */
 
   /* Semantic labels & separators */
-  --label: #000000;
+  --label: #1d1d1f;
   --label-2: rgba(60, 60, 67, 0.73);
-  --label-3: rgba(60, 60, 67, 0.36);
+  --label-3: rgba(60, 60, 67, 0.42);
   --label-4: rgba(60, 60, 67, 0.18);
   --placeholder: rgba(60, 60, 67, 0.76);
-  --separator: rgba(60, 60, 67, 0.24);
+  --separator: rgba(60, 60, 67, 0.22);
 
   /* Semantic fills & control tracks */
   --fill: rgba(120, 120, 128, 0.2);
   --fill-2: rgba(120, 120, 128, 0.12);
-  --fill-3: rgba(120, 120, 128, 0.08);
+  --fill-3: rgba(120, 120, 128, 0.07);
   --segment-selected: #ffffff;
   --segment-track: rgba(118, 118, 128, 0.12);
 
-  /* Brand accent — Academic Emerald (harmonized with yimin0418 GitHub Profile) */
-  --accent: #0d7a5f;                /* Focus ring, icons, orbital primary */
-  --accent-fill: #0b6e55;           /* Prominent button fill with #ffffff text (6.22:1) */
-  --accent-text: #09634c;           /* Text/link on cell (7.18:1) & tinted fill (6.29:1) */
-  --accent-soft: rgba(13, 122, 95, 0.11);
+  /* Monochrome ink accent (pure Apple black-and-white hierarchy) */
+  --accent: #1d1d1f;                /* Focus ring, crisp ink accents */
+  --accent-fill: #1d1d1f;           /* Prominent button fill with #ffffff text (16.83:1) */
+  --accent-text: #1d1d1f;           /* Interactive text/links on cell (16.83:1) & tinted fill (14.63:1) */
+  --accent-soft: rgba(29, 29, 31, 0.07);
 
-  /* Orbital & diagram palette (restricted to content-layer graphics) */
-  --orbit-2: #0284c7;
-  --orbit-3: #7c3aed;
-  --halo-op: 0.11;
-
-  /* Liquid Glass approximation (functional floating layer ONLY: toolbar, sidebar, tabbar) */
+  /* Liquid Glass approximation (functional floating layer ONLY: topbar, tabbar) */
   --glass-bg: rgba(248, 248, 250, 0.72);
   --glass-border: rgba(255, 255, 255, 0.68);
   --glass-highlight: rgba(255, 255, 255, 0.85);
@@ -87,7 +82,7 @@
   --dur-fast: 0.16s;
 }
 
-/* ---------- Semantic Tokens: Optional Dark Appearance (Opt-in via data-theme="dark") ---------- */
+/* ---------- Semantic Tokens: Optional Dark Monochrome Appearance (Opt-in via data-theme="dark") ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #000000;
@@ -96,9 +91,9 @@
   --bg-cell: #1c1c1e;
   --bg-elevated: #1c1c1e;
 
-  --label: #ffffff;
+  --label: #f5f5f7;
   --label-2: rgba(235, 235, 245, 0.68);
-  --label-3: rgba(235, 235, 245, 0.36);
+  --label-3: rgba(235, 235, 245, 0.4);
   --label-4: rgba(235, 235, 245, 0.18);
   --placeholder: rgba(235, 235, 245, 0.68);
   --separator: rgba(84, 84, 88, 0.62);
@@ -109,14 +104,10 @@
   --segment-selected: #3a3a3c;
   --segment-track: rgba(118, 118, 128, 0.24);
 
-  --accent: #4fd1b5;              /* Luminous emerald-mint matching GitHub Profile dark */
-  --accent-fill: #0d7a5f;         /* Prominent button fill with #ffffff text (5.29:1) */
-  --accent-text: #4fd1b5;         /* Text/link on cell (9.01:1) & tinted fill (6.76:1) */
-  --accent-soft: rgba(79, 209, 181, 0.15);
-
-  --orbit-2: #7dd3fc;
-  --orbit-3: #c4b5fd;
-  --halo-op: 0.18;
+  --accent: #f5f5f7;
+  --accent-fill: #2c2c2e;           /* Prominent button fill with #ffffff text (13.86:1) */
+  --accent-text: #f5f5f7;
+  --accent-soft: rgba(245, 245, 247, 0.12);
 
   --glass-bg: rgba(28, 28, 30, 0.72);
   --glass-border: rgba(255, 255, 255, 0.12);
@@ -804,43 +795,6 @@ a.list-row:hover {
   text-wrap: balance;
 }
 
-/* Signature Orbital Emblem (placed ONCE here — branding.md) */
-.orbital-emblem {
-  width: 80px;
-  height: 68px;
-  flex-shrink: 0;
-}
-
-.orbital-emblem .orbit-ring-1 {
-  animation: orbit-cw 24s linear infinite;
-  transform-origin: 0 0;
-}
-
-.orbital-emblem .orbit-ring-2 {
-  animation: orbit-cw-offset 20s linear infinite;
-  transform-origin: 0 0;
-}
-
-.orbital-emblem .orbit-ring-3 {
-  animation: orbit-ccw 28s linear infinite;
-  transform-origin: 0 0;
-}
-
-@keyframes orbit-cw {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-@keyframes orbit-cw-offset {
-  from { transform: rotate(60deg); }
-  to   { transform: rotate(420deg); }
-}
-
-@keyframes orbit-ccw {
-  from { transform: rotate(120deg); }
-  to   { transform: rotate(-240deg); }
-}
-
 .hero-bio {
   font-size: var(--text-callout);
   line-height: 1.68;
@@ -917,6 +871,13 @@ a.list-row:hover {
   font-size: var(--text-footnote);
   font-weight: 500;
   color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 29, 31, 0.28);
+  text-underline-offset: 4px;
+}
+
+.hero-link:hover {
+  text-decoration-color: var(--accent-text);
 }
 
 .hero-link svg {
@@ -926,6 +887,7 @@ a.list-row:hover {
 
 .hero-link--muted {
   color: var(--label-2);
+  text-decoration: none;
   cursor: default;
 }
 
@@ -938,9 +900,6 @@ a.list-row:hover {
     padding: var(--space-5);
   }
   .hero-top {
-    position: relative;
-    flex-direction: column;
-    gap: var(--space-3);
     margin-bottom: var(--space-4);
   }
   .hero-identity {
@@ -953,13 +912,6 @@ a.list-row:hover {
     width: 56px;
     height: 56px;
     border-radius: 15px;
-  }
-  .orbital-emblem {
-    position: absolute;
-    top: -2px;
-    right: 0;
-    width: 68px;
-    height: 58px;
   }
   .hero-actions {
     display: grid;
@@ -1304,17 +1256,6 @@ a.list-row:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .orbital-emblem .orbit-ring-1,
-  .orbital-emblem .orbit-ring-2,
-  .orbital-emblem .orbit-ring-3 {
-    animation: none !important;
-  }
-  .orbital-emblem .orbit-ring-2 {
-    transform: rotate(60deg);
-  }
-  .orbital-emblem .orbit-ring-3 {
-    transform: rotate(120deg);
-  }
 }
 
 /* ---------- Reduced Transparency (materials.md › Liquid Glass) ---------- */
@@ -1333,15 +1274,20 @@ a.list-row:hover {
 /* ---------- Increased Contrast (color.md & dark-mode.md) ---------- */
 @media (prefers-contrast: more) {
   :root:not([data-theme="dark"]) {
+    --label: #000000;
     --label-2: rgba(28, 28, 30, 0.88);
     --label-3: rgba(28, 28, 30, 0.72);
     --separator: rgba(60, 60, 67, 0.65);
-    --accent-text: #064e3b;
+    --accent: #000000;
+    --accent-fill: #000000;
+    --accent-text: #000000;
   }
   :root[data-theme="dark"] {
+    --label: #ffffff;
     --label-2: rgba(235, 235, 245, 0.86);
     --label-3: rgba(235, 235, 245, 0.72);
     --separator: rgba(235, 235, 245, 0.52);
-    --accent-text: #6ee7ce;
+    --accent: #ffffff;
+    --accent-text: #ffffff;
   }
 }
