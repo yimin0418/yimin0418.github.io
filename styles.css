@@ -410,7 +410,7 @@ button, input {
 
 @media (min-width: 720px) {
   .view-pane--home {
-    padding-top: clamp(24px, 7vh, 72px);
+    padding-top: var(--space-2);
   }
 }
 
@@ -740,6 +740,72 @@ a.list-row:hover {
   height: 16px;
   color: var(--label-2);
   flex-shrink: 0;
+  transition: transform var(--dur-base) var(--ease-sheet);
+}
+
+/* ---------- Inline Note Disclosure Dropdown (disclosure-controls.md) ---------- */
+.note-trigger[aria-expanded="true"] .chevron {
+  transform: rotate(90deg);
+}
+
+.note-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-sheet);
+}
+
+.note-drawer.is-open {
+  grid-template-rows: 1fr;
+}
+
+.note-drawer-inner {
+  overflow: hidden;
+}
+
+.note-drawer-content {
+  padding: var(--space-1) var(--space-5) var(--space-5);
+  border-top: 0.5px solid var(--fill-2);
+}
+
+.note-drawer-body {
+  padding-top: var(--space-4);
+}
+
+.note-drawer-body p {
+  font-size: var(--text-subhead);
+  line-height: 1.68;
+  color: var(--label-2);
+  margin: 0 0 var(--space-3);
+}
+
+.note-drawer-heading {
+  font-size: var(--text-caption-1);
+  font-weight: 600;
+  color: var(--label);
+  letter-spacing: 0.02em;
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+html[lang="en"] .note-drawer-heading {
+  text-transform: uppercase;
+}
+
+.note-drawer-outline {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-5);
+  color: var(--label);
+  font-size: var(--text-subhead);
+  line-height: 1.65;
+}
+
+.note-drawer-outline li + li {
+  margin-top: 6px;
+}
+
+.note-drawer-foot {
+  font-size: var(--text-caption-1);
+  color: var(--label-2);
+  margin: 0;
 }
 
 /* ---------- Hero Card (Left Circular Portrait + Right Academic Bio) ---------- */
@@ -835,6 +901,13 @@ a.list-row:hover {
 
 .btn-cv--muted {
   color: var(--label-2);
+  cursor: default;
+  box-shadow: none;
+}
+
+.btn-cv--muted:hover {
+  background: var(--bg-cell);
+  border-color: var(--separator);
 }
 
 .btn-cv svg {

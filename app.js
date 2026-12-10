@@ -67,12 +67,13 @@
       </svg>`,
   };
 
-  const VALID_VIEWS = ["home", "research", "notes", "profile"];
+  const VALID_VIEWS = ["home", "research", "notes"];
 
   let currentLang = resolveInitialLang();
   let currentView = resolveInitialView();
   let currentFilter = "all";
   let currentSheetBibtex = "";
+  const expandedNotes = new Set();
   let copyEmailTimer = null;
   let copyBibtexTimer = null;
 
@@ -154,7 +155,6 @@
       home: t.nav.home,
       research: t.nav.research,
       notes: t.nav.notes,
-      profile: t.nav.profile,
     };
     document.querySelectorAll("[data-nav-label]").forEach((el) => {
       el.textContent = navLabels[el.dataset.navLabel] || "";
@@ -164,7 +164,7 @@
     renderUpdates(t);
     renderResearch(t);
     renderNotes(t);
-    renderProfile(t);
+    renderFooter(t);
   }
 
   function renderHero(t) {
@@ -181,7 +181,7 @@
     const cvWrap = document.getElementById("hero-cv-wrap");
     cvWrap.innerHTML = PROFILE.cvUrl
       ? `<a class="btn-cv" href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(t.hero.cvLink)}</span>${ICONS.arrowUpRight}</a>`
-      : `<a class="btn-cv btn-cv--muted" href="#profile"><span>${escapeHtml(t.hero.cvPlaceholder)}</span></a>`;
+      : `<span class="btn-cv btn-cv--muted" aria-disabled="true"><span>${escapeHtml(t.hero.cvPlaceholder)}</span></span>`;
 
     document.getElementById("hero-bio").textContent = t.hero.bio;
     const period = currentLang === "zh-Hans" ? "。" : ".";
@@ -286,10 +286,18 @@
     document.getElementById("notes-title").textContent = t.notes.title;
     document.getElementById("notes-subtitle").textContent = t.notes.subtitle;
     document.getElementById("notes-list").innerHTML = t.notes.items
-      .map(
-        (note) => `
-      <li class="list-item">
-        <button type="button" class="list-row" data-open-note="${escapeHtml(note.id)}">
+      .map((note) => {
+        const isOpen = expandedNotes.has(note.id);
+        const panelId = `note-panel-${note.id}`;
+        const bodyHtml = note.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        const outlineHtml = note.outline.length
+          ? `<div class="note-drawer-heading">${escapeHtml(t.sheet.outlineHeading)}</div>
+             <ul class="note-drawer-outline">${note.outline.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}</ul>`
+          : "";
+
+        return `
+      <li class="list-item note-item">
+        <button type="button" class="list-row note-trigger" data-toggle-note="${escapeHtml(note.id)}" aria-expanded="${String(isOpen)}" aria-controls="${panelId}">
           <div class="list-row-main">
             <div class="list-row-title list-row-title--serif">${escapeHtml(note.title)}</div>
             <div class="list-row-meta">
@@ -301,80 +309,25 @@
           </div>
           <span class="list-row-trailing">${ICONS.chevronRight}</span>
         </button>
-      </li>`
-      )
+        <div class="note-drawer ${isOpen ? "is-open" : ""}" id="${panelId}" role="region" aria-hidden="${String(!isOpen)}">
+          <div class="note-drawer-inner">
+            <div class="note-drawer-content">
+              <div class="note-drawer-body">
+                ${bodyHtml}
+                ${outlineHtml}
+                <p class="note-drawer-foot">${escapeHtml(t.sheet.placeholderNotice)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>`;
+      })
       .join("");
   }
 
-  function renderProfile(t) {
-    document.getElementById("profile-title").textContent = t.profile.title;
-    document.getElementById("profile-subtitle").textContent = t.profile.subtitle;
-
-    document.getElementById("education-header").textContent = t.profile.educationHeader;
-    document.getElementById("education-list").innerHTML = t.profile.education
-      .map(
-        (edu) => `
-      <li class="list-item">
-        <div class="list-row">
-          <div class="list-row-main">
-            <div class="list-row-title list-row-title--serif">${escapeHtml(edu.institution)}</div>
-            <div class="list-row-meta">
-              <span>${escapeHtml(edu.degree)}</span>
-              <span aria-hidden="true">·</span>
-              <span class="t-mono">${escapeHtml(edu.period)}</span>
-            </div>
-            <div class="list-row-meta">${escapeHtml(edu.detail)}</div>
-          </div>
-        </div>
-      </li>`
-      )
-      .join("");
-
-    document.getElementById("experience-header").textContent = t.profile.experienceHeader;
-    document.getElementById("experience-list").innerHTML = t.profile.experience
-      .map(
-        (exp) => `
-      <li class="list-item">
-        <div class="list-row">
-          <div class="list-row-main">
-            <div class="list-row-title">${escapeHtml(exp.title)}</div>
-            <div class="list-row-meta">${escapeHtml(exp.subtitle)}</div>
-          </div>
-          <span class="pill">${ICONS.draft}<span>${escapeHtml(exp.period)}</span></span>
-        </div>
-      </li>`
-      )
-      .join("");
-
-    document.getElementById("connect-header").textContent = t.profile.connectHeader;
-    const cvRow = PROFILE.cvUrl
-      ? `<a class="list-row" href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer">
-           <span class="list-row-title">${escapeHtml(t.profile.connectCvLabel)}</span>
-           <span class="list-row-trailing t-accent">${escapeHtml(t.profile.connectCvStatusReady)}${ICONS.arrowUpRight}</span>
-         </a>`
-      : `<div class="list-row">
-           <span class="list-row-title">${escapeHtml(t.profile.connectCvLabel)}</span>
-           <span class="pill">${ICONS.draft}<span>${escapeHtml(t.profile.connectCvStatusSoon)}</span></span>
-         </div>`;
-
-    document.getElementById("connect-list").innerHTML = `
-      <li class="list-item">
-        <a class="list-row" href="mailto:${escapeHtml(PROFILE.email)}">
-          <span class="list-row-title">${escapeHtml(t.profile.connectEmailLabel)}</span>
-          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.email)}${ICONS.chevronRight}</span>
-        </a>
-      </li>
-      <li class="list-item">
-        <a class="list-row" href="${escapeHtml(PROFILE.githubUrl)}" target="_blank" rel="noopener noreferrer">
-          <span class="list-row-title">${escapeHtml(t.profile.connectGithubLabel)}</span>
-          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.githubHandle)}${ICONS.chevronRight}</span>
-        </a>
-      </li>
-      <li class="list-item">${cvRow}</li>
-    `;
-
-    document.getElementById("colophon-left").textContent = t.profile.colophonLeft;
-    document.getElementById("colophon-right").textContent = t.profile.colophonRight;
+  function renderFooter(t) {
+    document.getElementById("colophon-left").textContent = t.footer.colophonLeft;
+    document.getElementById("colophon-right").textContent = t.footer.colophonRight;
   }
 
   // ---------- Modal Sheet Controller (sheets.md: single modal sheet at a time) ----------
@@ -435,31 +388,6 @@
     );
   }
 
-  function openNoteSheet(id) {
-    const t = CONTENT[currentLang];
-    const note = t.notes.items.find((n) => n.id === id);
-    if (!note) return;
-
-    const bodyHtml = note.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
-    const outlineHtml = note.outline.length
-      ? `<p class="t-footnote t-secondary" style="margin-bottom:8px;font-weight:600">${escapeHtml(t.sheet.outlineHeading)}</p>
-         <ul class="sheet-outline">${note.outline.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}</ul>`
-      : "";
-
-    openSheet(
-      note.tag,
-      `
-      <div class="sheet-kicker">
-        <span class="pill">${ICONS.draft}<span>${escapeHtml(t.notes.badgeTemplate)}</span></span>
-        <span class="t-footnote t-secondary t-mono" style="margin-left:8px">${escapeHtml(note.date)}</span>
-      </div>
-      <h3>${escapeHtml(note.title)}</h3>
-      ${bodyHtml}
-      ${outlineHtml}
-      <p class="t-footnote t-secondary">${escapeHtml(t.sheet.placeholderNotice)}</p>`
-    );
-  }
-
   // ---------- Event Wiring ----------
   document.getElementById("lang-segmented").addEventListener("click", (event) => {
     const btn = event.target.closest("button[data-lang]");
@@ -508,8 +436,21 @@
   });
 
   document.getElementById("notes-list").addEventListener("click", (event) => {
-    const row = event.target.closest("[data-open-note]");
-    if (row) openNoteSheet(row.dataset.openNote);
+    const trigger = event.target.closest("[data-toggle-note]");
+    if (!trigger) return;
+    const id = trigger.dataset.toggleNote;
+    const willOpen = !expandedNotes.has(id);
+    if (willOpen) {
+      expandedNotes.add(id);
+    } else {
+      expandedNotes.delete(id);
+    }
+    trigger.setAttribute("aria-expanded", String(willOpen));
+    const drawer = document.getElementById(`note-panel-${id}`);
+    if (drawer) {
+      drawer.classList.toggle("is-open", willOpen);
+      drawer.setAttribute("aria-hidden", String(!willOpen));
+    }
   });
 
   document.getElementById("sheet-close").addEventListener("click", () => {

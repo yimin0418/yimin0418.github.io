@@ -33,7 +33,6 @@ window.SITE_CONTENT = {
       home: "Home",
       research: "Research",
       notes: "Notes",
-      profile: "Profile",
     },
 
     hero: {
@@ -161,7 +160,7 @@ window.SITE_CONTENT = {
 
     notes: {
       title: "Research Notes",
-      subtitle: "Concise reading notes, experimental logs, and working ideas—click any row to preview.",
+      subtitle: "Concise reading notes, experimental logs, and working ideas—click any item to expand inline.",
       badgeTemplate: "Template",
       items: [
         {
@@ -171,7 +170,7 @@ window.SITE_CONTENT = {
           title: "Reading Notes: Representing Long-Horizon Temporal Structure in Video LLMs",
           summary: "Placeholder essay comparing token compression, episodic memory banks, and active frame-seeking agents.",
           body: [
-            "This reader sheet shows how long-form research notes can open cleanly without leaving the page or cluttering the main index.",
+            "This expandable section shows how long-form research notes unfold cleanly inline without leaving the page or cluttering the main index.",
             "Replace this placeholder in content.js with your own paper takeaways, ablation plots, or links to full Markdown/Astro posts as your note collection grows.",
           ],
           outline: [
@@ -214,39 +213,7 @@ window.SITE_CONTENT = {
       ],
     },
 
-    profile: {
-      title: "Profile & Contact",
-      subtitle: "Education, milestones, and direct channels.",
-      educationHeader: "Education",
-      education: [
-        {
-          institution: "Shanghai University of Electric Power",
-          degree: "B.Eng. in Computer Science and Technology",
-          period: "Present (Edit Years)",
-          detail: "Focus: Video Understanding, Multimodal Systems, and Recursive Self-Improvement.",
-        },
-      ],
-      experienceHeader: "Research & Honors (Placeholders)",
-      experience: [
-        {
-          title: "Research Experience / Lab Internship",
-          subtitle: "Placeholder — Add advisor, lab name, and concise contribution once available.",
-          period: "Upcoming",
-          placeholder: true,
-        },
-        {
-          title: "Honors, Scholarships & Competitions",
-          subtitle: "Placeholder — Add academic awards, ACM/AI competition results, or grants here.",
-          period: "Upcoming",
-          placeholder: true,
-        },
-      ],
-      connectHeader: "Connect",
-      connectEmailLabel: "Email",
-      connectGithubLabel: "GitHub",
-      connectCvLabel: "Curriculum Vitae (PDF)",
-      connectCvStatusReady: "Download PDF",
-      connectCvStatusSoon: "Placeholder · Add assets/cv.pdf",
+    footer: {
       colophonLeft: "© 2026 Yimin Wang",
       colophonRight: "Light editorial layout · Built with zero external dependencies",
     },
@@ -275,7 +242,6 @@ window.SITE_CONTENT = {
       home: "主页",
       research: "研究",
       notes: "笔记",
-      profile: "履历",
     },
 
     hero: {
@@ -403,7 +369,7 @@ window.SITE_CONTENT = {
 
     notes: {
       title: "研究笔记",
-      subtitle: "精炼的文献精读、实验观察与工作随笔——点击任意条目可在浮层中阅读。",
+      subtitle: "精炼的文献精读、实验观察与工作随笔——点击任意条目即可下拉展开阅读。",
       badgeTemplate: "占位示例",
       items: [
         {
@@ -413,7 +379,7 @@ window.SITE_CONTENT = {
           title: "文献精读：视频大模型中的长时序结构表征与记忆机制",
           summary: "占位文章：对比 Token 压缩、情景记忆库与主动寻帧智能体在长视频理解中的权衡。",
           body: [
-            "这个阅读浮层展示了研究笔记的交互方式：访客在列表页快速浏览标题与标签，点击后即可沉浸式阅读提纲与全文，保持主页主视图干净克制。",
+            "这个下拉展开区域展示了研究笔记的交互方式：访客在列表页快速浏览标题与标签，点击即可在原地展开阅读提纲与全文，保持列表干净克制。",
             "后续你可以在 content.js 中直接替换为真实的论文笔记，或在笔记篇幅增多时扩展为独立 Markdown 页面。",
           ],
           outline: [
@@ -456,39 +422,7 @@ window.SITE_CONTENT = {
       ],
     },
 
-    profile: {
-      title: "履历与联系",
-      subtitle: "教育背景、科研经历占位与直接联系方式。",
-      educationHeader: "教育背景",
-      education: [
-        {
-          institution: "上海电力大学",
-          degree: "计算机科学与技术 · 工学学士（本科在读）",
-          period: "在读（可填写起止年份）",
-          detail: "关注方向：视频理解（Video Understanding）、多模态系统与递归自我改进（Recursive Self-Improvement）。",
-        },
-      ],
-      experienceHeader: "科研经历与荣誉（占位）",
-      experience: [
-        {
-          title: "科研助理 / 实验室实习经历",
-          subtitle: "占位示例 —— 后续可补充所在课题组、导师姓名与核心研究工作。",
-          period: "待补充",
-          placeholder: true,
-        },
-        {
-          title: "荣誉奖项、奖学金与竞赛",
-          subtitle: "占位示例 —— 后续可补充奖学金、算法或人工智能竞赛获奖记录。",
-          period: "待补充",
-          placeholder: true,
-        },
-      ],
-      connectHeader: "联系方式",
-      connectEmailLabel: "电子邮箱",
-      connectGithubLabel: "GitHub 主页",
-      connectCvLabel: "个人简历（PDF）",
-      connectCvStatusReady: "下载 PDF",
-      connectCvStatusSoon: "占位 · 放入 assets/cv.pdf 后启用",
+    footer: {
       colophonLeft: "© 2026 王溢敏 (Yimin Wang)",
       colophonRight: "浅色学术排版 · 零外部依赖静态构建",
     },
