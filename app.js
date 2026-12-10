@@ -266,7 +266,7 @@
           <div class="research-body">
             <div class="research-badges">
               <span class="pill pill--accent">${ICONS.draft}<span>${escapeHtml(item.badge)}</span></span>
-              <span class="t-caption-1 t-secondary t-mono">${escapeHtml(item.venue)}</span>
+              <span class="t-caption-1 t-secondary t-tabular">${escapeHtml(item.venue)}</span>
             </div>
             <h3 class="t-title-3 research-title">${escapeHtml(item.title)}</h3>
             <p class="research-authors">${item.authorsHtml}</p>
@@ -306,7 +306,7 @@
           <div class="list-row-main">
             <div class="list-row-title list-row-title--serif">${escapeHtml(note.title)}</div>
             <div class="list-row-meta">
-              <span class="t-mono">${escapeHtml(note.date)}</span>
+              <span class="t-tabular">${escapeHtml(note.date)}</span>
               <span aria-hidden="true">·</span>
               <span>${escapeHtml(note.tag)}</span>
               <span class="pill">${ICONS.draft}<span>${escapeHtml(t.badgePlaceholder)}</span></span>
@@ -344,7 +344,7 @@
             <div class="list-row-meta">
               <span>${escapeHtml(edu.degree)}</span>
               <span aria-hidden="true">·</span>
-              <span class="t-mono">${escapeHtml(edu.period)}</span>
+              <span class="t-tabular">${escapeHtml(edu.period)}</span>
             </div>
             <div class="list-row-meta">${escapeHtml(edu.detail)}</div>
           </div>
@@ -394,13 +394,13 @@
       <li class="list-item">
         <a class="list-row" href="mailto:${escapeHtml(PROFILE.email)}">
           <span class="list-row-title">${escapeHtml(t.profile.connectEmailLabel)}</span>
-          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.email)}${ICONS.arrowUpRight}</span>
+          <span class="list-row-trailing t-accent">${escapeHtml(PROFILE.email)}${ICONS.arrowUpRight}</span>
         </a>
       </li>
       <li class="list-item">
         <a class="list-row" href="${escapeHtml(PROFILE.githubUrl)}" target="_blank" rel="noopener noreferrer">
           <span class="list-row-title">${escapeHtml(t.profile.connectGithubLabel)}</span>
-          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.githubHandle)}${ICONS.arrowUpRight}</span>
+          <span class="list-row-trailing t-accent">${escapeHtml(PROFILE.githubHandle)}${ICONS.arrowUpRight}</span>
         </a>
       </li>
       <li class="list-item">${scholarRow}</li>
