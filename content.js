@@ -81,7 +81,6 @@ window.SITE_CONTENT = {
 
     research: {
       title: "Research & Projects",
-      subtitle: "Structured templates ready for preprints, research prototypes, and open-source tools.",
       filterLabel: "Filter Research Area",
       filters: [
         { id: "all", label: "All" },
@@ -161,7 +160,6 @@ window.SITE_CONTENT = {
 
     notes: {
       title: "Research Notes",
-      subtitle: "Concise reading notes, experimental logs, and working ideas—click any item to expand inline.",
       badgeTemplate: "Template",
       items: [
         {
@@ -216,7 +214,6 @@ window.SITE_CONTENT = {
 
     profile: {
       title: "Profile & Contact",
-      subtitle: "Education, milestones, and direct channels.",
       educationHeader: "Education",
       education: [
         {
@@ -323,7 +320,6 @@ window.SITE_CONTENT = {
 
     research: {
       title: "研究与项目",
-      subtitle: "已为预印本论文、科研原型与开源工具预留结构化展示模板，后续在 content.js 中直接替换即可。",
       filterLabel: "筛选研究方向",
       filters: [
         { id: "all", label: "全部" },
@@ -403,7 +399,6 @@ window.SITE_CONTENT = {
 
     notes: {
       title: "研究笔记",
-      subtitle: "精炼的文献精读、实验观察与工作随笔——点击任意条目即可下拉展开阅读。",
       badgeTemplate: "占位示例",
       items: [
         {
@@ -458,7 +453,6 @@ window.SITE_CONTENT = {
 
     profile: {
       title: "履历与联系",
-      subtitle: "教育背景、科研经历占位与直接联系方式。",
       educationHeader: "教育背景",
       education: [
         {

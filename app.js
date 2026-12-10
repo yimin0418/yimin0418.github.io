@@ -230,7 +230,6 @@
 
   function renderResearch(t) {
     document.getElementById("research-title").textContent = t.research.title;
-    document.getElementById("research-subtitle").textContent = t.research.subtitle;
 
     const filterGroup = document.getElementById("research-filters");
     filterGroup.setAttribute("aria-label", t.research.filterLabel);
@@ -285,7 +284,6 @@
 
   function renderNotes(t) {
     document.getElementById("notes-title").textContent = t.notes.title;
-    document.getElementById("notes-subtitle").textContent = t.notes.subtitle;
     document.getElementById("notes-list").innerHTML = t.notes.items
       .map((note) => {
         const isOpen = expandedNotes.has(note.id);
@@ -328,7 +326,6 @@
 
   function renderProfile(t) {
     document.getElementById("profile-title").textContent = t.profile.title;
-    document.getElementById("profile-subtitle").textContent = t.profile.subtitle;
 
     document.getElementById("education-header").textContent = t.profile.educationHeader;
     document.getElementById("education-list").innerHTML = t.profile.education

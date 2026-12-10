@@ -416,15 +416,11 @@ button, input {
 
 .section-header-row {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-3);
   margin: 0 var(--space-1) var(--space-4);
-}
-
-.section-subtitle {
-  margin-top: var(--space-1);
 }
 
 /* Floating Bottom Tab Bar (Compact < 720px, iOS-like) */
