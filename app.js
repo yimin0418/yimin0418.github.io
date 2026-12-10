@@ -391,7 +391,6 @@
     `;
 
     document.getElementById("colophon-left").textContent = t.profile.colophonLeft;
-    document.getElementById("colophon-right").textContent = t.profile.colophonRight;
   }
 
   // ---------- Modal Sheet Controller (sheets.md: single modal sheet at a time) ----------

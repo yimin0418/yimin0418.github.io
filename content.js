@@ -245,7 +245,6 @@ window.SITE_CONTENT = {
       connectCvStatusReady: "Download PDF",
       connectCvStatusSoon: "Placeholder · Add assets/cv.pdf",
       colophonLeft: "© 2026 Yimin Wang",
-      colophonRight: "Light editorial layout · Built with zero external dependencies",
     },
 
     sheet: {
@@ -484,7 +483,6 @@ window.SITE_CONTENT = {
       connectCvStatusReady: "下载 PDF",
       connectCvStatusSoon: "占位 · 放入 assets/cv.pdf 后启用",
       colophonLeft: "© 2026 王溢敏 (Yimin Wang)",
-      colophonRight: "浅色学术排版 · 零外部依赖静态构建",
     },
 
     sheet: {

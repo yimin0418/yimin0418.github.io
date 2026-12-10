@@ -1366,10 +1366,8 @@ html[lang="zh-Hans"] .hero-collab {
   color: var(--label-2);
   font-size: var(--text-footnote);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
+  justify-content: center;
 }
 
 /* ---------- Reduced Motion (accessibility.md › Cognitive & motion.md) ---------- */
