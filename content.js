@@ -2,11 +2,11 @@
  * Bilingual site content for Yimin Wang (@yimin0418).
  *
  * HOW TO CUSTOMIZE:
- * 1. Replace placeholder entries marked with `placeholder: true` as your papers,
- *    projects, notes, CV, and experiences mature.
- * 2. To add a real portrait photo, place an image (e.g. `assets/avatar.jpg`) in the
- *    repo and set `SITE_PROFILE.avatarUrl = "assets/avatar.jpg"`.
- * 3. To link your PDF resume, place `assets/cv.pdf` and set `SITE_PROFILE.cvUrl = "assets/cv.pdf"`.
+ * 1. Replace placeholder entries marked with `placeholder: true` (or `Soon` / `待补充`)
+ *    as your papers, projects, notes, CV, and experiences mature.
+ * 2. Update `assets/avatar.jpg` (and regenerate `assets/favicon.png`) to change your portrait.
+ * 3. Place your PDF resume at `assets/cv.pdf` and set `SITE_PROFILE.cvUrl = "assets/cv.pdf"`.
+ * 4. Add your Google Scholar URL in `SITE_PROFILE.scholarUrl` once available.
  */
 
 window.SITE_PROFILE = {
@@ -22,11 +22,11 @@ window.SITE_PROFILE = {
 window.SITE_CONTENT = {
   en: {
     langCode: "en",
-    pageTitle: "Yimin Wang — Homepage",
     skipToContent: "Skip to Main Content",
     navLabel: "Section Navigation",
     tabbarLabel: "Main Sections",
     langGroupLabel: "Display Language",
+    interestsLabel: "Research Interests",
     closeLabel: "Close",
 
     nav: {
@@ -55,7 +55,7 @@ window.SITE_CONTENT = {
       cvLink: "Curriculum Vitae",
       cvPlaceholder: "Curriculum Vitae · Soon",
       scholarLink: "Google Scholar",
-      scholarPlaceholder: "Google Scholar (Soon)",
+      scholarPlaceholder: "Google Scholar · Soon",
     },
 
     updates: {
@@ -92,7 +92,7 @@ window.SITE_CONTENT = {
         readOverview: "Read Overview",
         cite: "Copy BibTeX",
         code: "View Code",
-        codePlaceholder: "Code (To Be Linked)",
+        codePlaceholder: "Code · Soon",
       },
       items: [
         {
@@ -104,7 +104,6 @@ window.SITE_CONTENT = {
           title: "Long-Horizon Temporal Grounding for Multimodal Video Reasoning",
           authorsHtml: "<strong>Yimin Wang</strong>, Collaborator Name (Placeholder)",
           summary: "Placeholder abstract slot for a Video Understanding paper: investigating how hierarchical memory and adaptive frame selection improve reasoning over hour-scale videos.",
-          sheetType: "abstract",
           sheetTitle: "Abstract Preview",
           abstract: "This entry demonstrates how your upcoming paper or preprint will appear. Replace the title, author list, venue, and abstract in content.js once your draft is ready. For Video Understanding works, you can also swap the schematic SVG thumbnail for a teaser figure or muted preview clip.",
           highlights: [
@@ -119,12 +118,11 @@ window.SITE_CONTENT = {
           id: "project-rsi-placeholder",
           category: "rsi",
           diagram: "rsi",
-          badge: "Template · Research Project",
+          badge: "Template · Project",
           venue: "Exploration · 2026",
           title: "Verifier-Guided Iterative Refinement for Reasoning Agents",
           authorsHtml: "<strong>Yimin Wang</strong> · Independent Exploration (Placeholder)",
           summary: "Placeholder project slot for Recursive Self-Improvement: studying closed-loop critique, verification signals, and whether self-generated traces yield reliable capability gains.",
-          sheetType: "abstract",
           sheetTitle: "Project Overview",
           abstract: "Use this template for an independent research prototype, reproduction study, or workshop paper in Recursive Self-Improvement. Link directly to your GitHub repository and concise experimental write-up so potential advisors can inspect your engineering rigor.",
           highlights: [
@@ -144,7 +142,6 @@ window.SITE_CONTENT = {
           title: "Minimal Multimodal Benchmark & Trace Visualizer",
           authorsHtml: "<strong>Yimin Wang</strong> · Open-Source Utility (Placeholder)",
           summary: "Placeholder slot for an open-source codebase or reproduction repo—great for showcasing clean Python/PyTorch engineering before your first conference publication.",
-          sheetType: "abstract",
           sheetTitle: "Project Overview",
           abstract: "Even before formal publications arrive, a clean, well-documented open-source implementation or evaluation toolkit carries strong signal for research internships and graduate applications.",
           highlights: [
@@ -160,14 +157,12 @@ window.SITE_CONTENT = {
 
     notes: {
       title: "Research Notes",
-      badgeTemplate: "Template",
       items: [
         {
           id: "note-video-memory",
           date: "2026.12",
           tag: "Video Understanding",
           title: "Reading Notes: Representing Long-Horizon Temporal Structure in Video LLMs",
-          summary: "Placeholder essay comparing token compression, episodic memory banks, and active frame-seeking agents.",
           body: [
             "This expandable section shows how long-form research notes unfold cleanly inline without leaving the page or cluttering the main index.",
             "Replace this placeholder in content.js with your own paper takeaways, ablation plots, or links to full Markdown/Astro posts as your note collection grows.",
@@ -183,7 +178,6 @@ window.SITE_CONTENT = {
           date: "2026.11",
           tag: "Recursive Self-Improvement",
           title: "When Does Self-Refinement Actually Improve Reasoning?",
-          summary: "Placeholder note on verification asymmetry, synthetic data filtering, and self-improvement bottlenecks.",
           body: [
             "A central question in Recursive Self-Improvement is distinguishing genuine capability amplification from superficial style polish.",
             "Use this slot to share crisp synthesis notes, small-scale controlled experiments, and negative results worth remembering.",
@@ -199,7 +193,6 @@ window.SITE_CONTENT = {
           date: "2026.10",
           tag: "Engineering",
           title: "Notes on Clean, Reproducible Experiment Tracking for Undergrad Research",
-          summary: "Placeholder checklist covering config versioning, deterministic seeds, and transparent evaluation logs.",
           body: [
             "Strong engineering notes demonstrate how you think through practical bottlenecks—especially helpful when applying for summer research or RA roles.",
           ],
@@ -223,27 +216,27 @@ window.SITE_CONTENT = {
           detail: "Focus: Video Understanding, Multimodal Systems, and Recursive Self-Improvement.",
         },
       ],
-      experienceHeader: "Research & Honors (Placeholders)",
+      experienceHeader: "Research & Honors",
       experience: [
         {
           title: "Research Experience / Lab Internship",
           subtitle: "Placeholder — Add advisor, lab name, and concise contribution once available.",
-          period: "Upcoming",
-          placeholder: true,
+          period: "Soon",
         },
         {
           title: "Honors, Scholarships & Competitions",
           subtitle: "Placeholder — Add academic awards, ACM/AI competition results, or grants here.",
-          period: "Upcoming",
-          placeholder: true,
+          period: "Soon",
         },
       ],
       connectHeader: "Connect",
       connectEmailLabel: "Email",
       connectGithubLabel: "GitHub",
+      connectScholarLabel: "Google Scholar",
+      connectScholarReady: "View Profile",
       connectCvLabel: "Curriculum Vitae (PDF)",
-      connectCvStatusReady: "Download PDF",
-      connectCvStatusSoon: "Placeholder · Add assets/cv.pdf",
+      connectCvReady: "Download PDF",
+      statusSoon: "Soon",
       colophonLeft: "© 2026 Yimin Wang",
     },
 
@@ -260,11 +253,11 @@ window.SITE_CONTENT = {
 
   "zh-Hans": {
     langCode: "zh-Hans",
-    pageTitle: "王溢敏 (Yimin Wang) — 个人主页",
     skipToContent: "跳至主要内容",
     navLabel: "页面导航",
     tabbarLabel: "主导航",
     langGroupLabel: "显示语言",
+    interestsLabel: "研究兴趣",
     closeLabel: "关闭",
 
     nav: {
@@ -293,7 +286,7 @@ window.SITE_CONTENT = {
       cvLink: "个人简历",
       cvPlaceholder: "个人简历 · 待补充",
       scholarLink: "Google Scholar",
-      scholarPlaceholder: "Google Scholar（待补充）",
+      scholarPlaceholder: "Google Scholar · 待补充",
     },
 
     updates: {
@@ -330,19 +323,18 @@ window.SITE_CONTENT = {
         readOverview: "查看详情",
         cite: "引用 BibTeX",
         code: "查看代码",
-        codePlaceholder: "代码仓库（待关联）",
+        codePlaceholder: "代码仓库 · 待补充",
       },
       items: [
         {
           id: "paper-video-placeholder",
           category: "video",
           diagram: "video",
-          badge: "占位模板 · 预印本",
+          badge: "占位 · 预印本",
           venue: "筹备中 · 2026",
           title: "面向长时序多模态视频推理的层次化时间定位",
-          authorsHtml: "<strong>王溢敏 (Yimin Wang)</strong>，合作者姓名（占位）",
+          authorsHtml: "<strong>王溢敏</strong>，合作者姓名（占位）",
           summary: "视频理解方向的论文占位卡片：用于展示长视频时序建模、自适应帧采样与多模态推理相关工作；后续可替换为真实标题、作者、会议与方法示意图。",
-          sheetType: "abstract",
           sheetTitle: "摘要预览",
           abstract: "该条目用于展示未来论文或 arXiv 预印本的完整呈现方式。论文定稿后，只需在 content.js 中替换标题、作者列表、发表状态与摘要即可；视频理解类工作还可将左侧示意图替换为方法框架图或静音循环预览视频。",
           highlights: [
@@ -357,12 +349,11 @@ window.SITE_CONTENT = {
           id: "project-rsi-placeholder",
           category: "rsi",
           diagram: "rsi",
-          badge: "占位模板 · 研究项目",
+          badge: "占位 · 研究项目",
           venue: "探索中 · 2026",
           title: "基于验证器引导的推理智能体迭代自我改进",
-          authorsHtml: "<strong>王溢敏 (Yimin Wang)</strong> · 独立研究探索（占位）",
+          authorsHtml: "<strong>王溢敏</strong> · 独立研究探索（占位）",
           summary: "递归自我改进方向的项目占位卡片：用于展示「生成—验证—反思迭代」闭环实验、验证信号分析与可复现评测轨迹。",
-          sheetType: "abstract",
           sheetTitle: "项目概览",
           abstract: "该模板适合放置递归自我改进方向的独立原型实验、复现研究或 Workshop 工作。直接附上清晰的 GitHub 代码仓库与简明实验报告，有助于潜在导师直观了解你的研究思考与工程能力。",
           highlights: [
@@ -377,12 +368,11 @@ window.SITE_CONTENT = {
           id: "tool-eval-placeholder",
           category: "video",
           diagram: "curve",
-          badge: "占位模板 · 开源工具",
+          badge: "占位 · 开源工具",
           venue: "GitHub · 2026",
           title: "轻量级多模态基准评测与推理轨迹可视化工具",
-          authorsHtml: "<strong>王溢敏 (Yimin Wang)</strong> · 开源工程项目（占位）",
+          authorsHtml: "<strong>王溢敏</strong> · 开源工程项目（占位）",
           summary: "开源工程与复现仓库的占位模板：在正式论文发表前，高质量的评测脚本、复现代码与可视化工具同样极具说服力。",
-          sheetType: "abstract",
           sheetTitle: "项目概览",
           abstract: "本科阶段在论文成果尚未正式上线时，干净、文档齐全的开源复现仓库或评测工具往往是申请暑研、科研实习最直接的能力证明。",
           highlights: [
@@ -398,14 +388,12 @@ window.SITE_CONTENT = {
 
     notes: {
       title: "研究笔记",
-      badgeTemplate: "占位示例",
       items: [
         {
           id: "note-video-memory",
           date: "2026.12",
           tag: "视频理解",
           title: "文献精读：视频大模型中的长时序结构表征与记忆机制",
-          summary: "占位文章：对比 Token 压缩、情景记忆库与主动寻帧智能体在长视频理解中的权衡。",
           body: [
             "这个下拉展开区域展示了研究笔记的交互方式：访客在列表页快速浏览标题与标签，点击即可在原地展开阅读提纲与全文，保持列表干净克制。",
             "后续你可以在 content.js 中直接替换为真实的论文笔记，或在笔记篇幅增多时扩展为独立 Markdown 页面。",
@@ -421,7 +409,6 @@ window.SITE_CONTENT = {
           date: "2026.11",
           tag: "递归自我改进",
           title: "思考随笔：自我反思何以带来真实的推理能力提升？",
-          summary: "占位文章：讨论生成与验证的非对称性、合成数据筛选及迭代退化瓶颈。",
           body: [
             "递归自我改进中最核心的问题之一，是区分真正的推理能力增益与表面的措辞润色。",
             "这里非常适合沉淀你的小规模对照实验、批判性思考以及值得记录的负向结果。",
@@ -437,7 +424,6 @@ window.SITE_CONTENT = {
           date: "2026.10",
           tag: "科研工程",
           title: "工程笔记：本科科研中的可复现实验管理清单",
-          summary: "占位文章：围绕配置版本化、随机种子固定与错误案例归档整理的实践记录。",
           body: [
             "扎实、克制的工程笔记能清晰展现你的科研习惯与问题拆解方式，在联系导师或申请 RA 时非常加分。",
           ],
@@ -461,27 +447,27 @@ window.SITE_CONTENT = {
           detail: "关注方向：视频理解（Video Understanding）、多模态系统与递归自我改进（Recursive Self-Improvement）。",
         },
       ],
-      experienceHeader: "科研经历与荣誉（占位）",
+      experienceHeader: "科研经历与荣誉",
       experience: [
         {
           title: "科研助理 / 实验室实习经历",
           subtitle: "占位示例 —— 后续可补充所在课题组、导师姓名与核心研究工作。",
           period: "待补充",
-          placeholder: true,
         },
         {
           title: "荣誉奖项、奖学金与竞赛",
           subtitle: "占位示例 —— 后续可补充奖学金、算法或人工智能竞赛获奖记录。",
           period: "待补充",
-          placeholder: true,
         },
       ],
       connectHeader: "联系方式",
       connectEmailLabel: "电子邮箱",
       connectGithubLabel: "GitHub 主页",
+      connectScholarLabel: "Google Scholar",
+      connectScholarReady: "查看主页",
       connectCvLabel: "个人简历（PDF）",
-      connectCvStatusReady: "下载 PDF",
-      connectCvStatusSoon: "占位 · 放入 assets/cv.pdf 后启用",
+      connectCvReady: "下载 PDF",
+      statusSoon: "待补充",
       colophonLeft: "© 2026 王溢敏 (Yimin Wang)",
     },
 

@@ -1,6 +1,6 @@
 /**
  * Lightweight interactive controller for Yimin Wang's bilingual Apple-HIG homepage.
- * Zero external dependencies. Respects system appearance, reduced motion, and keyboard navigation.
+ * Zero external dependencies. Supports tabbed views, inline disclosures, reduced motion, and keyboard navigation.
  */
 
 (() => {
@@ -20,7 +20,6 @@
     code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>`,
     chevronRight: `<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
     draft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>`,
-    spark: `<svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`,
     arrowUpRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`,
   };
 
@@ -131,16 +130,23 @@
     return ok;
   }
 
+  function updateDocumentTitle() {
+    const t = CONTENT[currentLang];
+    const viewName = t.nav[currentView] || t.nav.home;
+    document.title = `${t.hero.brandName} — ${viewName}`;
+  }
+
   function renderAll() {
     const t = CONTENT[currentLang];
     document.documentElement.lang = t.langCode;
-    document.title = t.pageTitle;
+    updateDocumentTitle();
 
     // Accessibility labels & static chrome
     document.getElementById("skip-link").textContent = t.skipToContent;
     document.getElementById("topnav").setAttribute("aria-label", t.navLabel);
     document.getElementById("tabbar").setAttribute("aria-label", t.tabbarLabel);
     document.getElementById("lang-segmented").setAttribute("aria-label", t.langGroupLabel);
+    document.getElementById("interest-tags").setAttribute("aria-label", t.interestsLabel);
     document.getElementById("sheet-close").setAttribute("aria-label", t.closeLabel);
 
     // Language segmented control pressed state
@@ -252,7 +258,7 @@
             : t.research.actions.readOverview;
         const codeControl = item.codeUrl
           ? `<a class="btn btn--plain btn--compact" href="${escapeHtml(item.codeUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.code}<span>${escapeHtml(t.research.actions.code)}</span></a>`
-          : `<span class="btn btn--plain btn--compact hero-link--muted" aria-disabled="true">${ICONS.code}<span>${escapeHtml(t.research.actions.codePlaceholder)}</span></span>`;
+          : `<span class="btn btn--plain btn--compact btn--disabled" aria-disabled="true">${ICONS.code}<span>${escapeHtml(t.research.actions.codePlaceholder)}</span></span>`;
 
         return `
         <article class="research-card" data-category="${escapeHtml(item.category)}" ${hidden ? "hidden" : ""}>
@@ -290,7 +296,7 @@
         const panelId = `note-panel-${note.id}`;
         const bodyHtml = note.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
         const outlineHtml = note.outline.length
-          ? `<div class="note-drawer-heading">${escapeHtml(t.sheet.outlineHeading)}</div>
+          ? `<div class="detail-heading">${escapeHtml(t.sheet.outlineHeading)}</div>
              <ul class="note-drawer-outline">${note.outline.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}</ul>`
           : "";
 
@@ -303,7 +309,7 @@
               <span class="t-mono">${escapeHtml(note.date)}</span>
               <span aria-hidden="true">·</span>
               <span>${escapeHtml(note.tag)}</span>
-              <span class="pill">${ICONS.draft}<span>${escapeHtml(t.notes.badgeTemplate)}</span></span>
+              <span class="pill">${ICONS.draft}<span>${escapeHtml(t.badgePlaceholder)}</span></span>
             </div>
           </div>
           <span class="list-row-trailing">${ICONS.chevronRight}</span>
@@ -354,7 +360,7 @@
       <li class="list-item">
         <div class="list-row">
           <div class="list-row-main">
-            <div class="list-row-title">${escapeHtml(exp.title)}</div>
+            <div class="list-row-title list-row-title--serif">${escapeHtml(exp.title)}</div>
             <div class="list-row-meta">${escapeHtml(exp.subtitle)}</div>
           </div>
           <span class="pill">${ICONS.draft}<span>${escapeHtml(exp.period)}</span></span>
@@ -364,29 +370,40 @@
       .join("");
 
     document.getElementById("connect-header").textContent = t.profile.connectHeader;
+    const scholarRow = PROFILE.scholarUrl
+      ? `<a class="list-row" href="${escapeHtml(PROFILE.scholarUrl)}" target="_blank" rel="noopener noreferrer">
+           <span class="list-row-title">${escapeHtml(t.profile.connectScholarLabel)}</span>
+           <span class="list-row-trailing t-accent">${escapeHtml(t.profile.connectScholarReady)}${ICONS.arrowUpRight}</span>
+         </a>`
+      : `<div class="list-row">
+           <span class="list-row-title">${escapeHtml(t.profile.connectScholarLabel)}</span>
+           <span class="pill">${ICONS.draft}<span>${escapeHtml(t.profile.statusSoon)}</span></span>
+         </div>`;
+
     const cvRow = PROFILE.cvUrl
       ? `<a class="list-row" href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer">
            <span class="list-row-title">${escapeHtml(t.profile.connectCvLabel)}</span>
-           <span class="list-row-trailing t-accent">${escapeHtml(t.profile.connectCvStatusReady)}${ICONS.arrowUpRight}</span>
+           <span class="list-row-trailing t-accent">${escapeHtml(t.profile.connectCvReady)}${ICONS.arrowUpRight}</span>
          </a>`
       : `<div class="list-row">
            <span class="list-row-title">${escapeHtml(t.profile.connectCvLabel)}</span>
-           <span class="pill">${ICONS.draft}<span>${escapeHtml(t.profile.connectCvStatusSoon)}</span></span>
+           <span class="pill">${ICONS.draft}<span>${escapeHtml(t.profile.statusSoon)}</span></span>
          </div>`;
 
     document.getElementById("connect-list").innerHTML = `
       <li class="list-item">
         <a class="list-row" href="mailto:${escapeHtml(PROFILE.email)}">
           <span class="list-row-title">${escapeHtml(t.profile.connectEmailLabel)}</span>
-          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.email)}${ICONS.chevronRight}</span>
+          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.email)}${ICONS.arrowUpRight}</span>
         </a>
       </li>
       <li class="list-item">
         <a class="list-row" href="${escapeHtml(PROFILE.githubUrl)}" target="_blank" rel="noopener noreferrer">
           <span class="list-row-title">${escapeHtml(t.profile.connectGithubLabel)}</span>
-          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.githubHandle)}${ICONS.chevronRight}</span>
+          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.githubHandle)}${ICONS.arrowUpRight}</span>
         </a>
       </li>
+      <li class="list-item">${scholarRow}</li>
       <li class="list-item">${cvRow}</li>
     `;
 
@@ -428,7 +445,7 @@
     }
 
     const highlightsHtml = item.highlights.length
-      ? `<p class="t-footnote t-secondary" style="margin-bottom:8px;font-weight:600">${escapeHtml(t.sheet.outlineHeading)}</p>
+      ? `<div class="detail-heading">${escapeHtml(t.sheet.outlineHeading)}</div>
          <ul class="sheet-outline">${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
       : "";
 
@@ -545,6 +562,7 @@
   function showView(viewId, { updateHash = false, scrollTop = true } = {}) {
     const target = VALID_VIEWS.includes(viewId) ? viewId : "home";
     currentView = target;
+    updateDocumentTitle();
 
     document.querySelectorAll("section[data-view]").forEach((pane) => {
       pane.hidden = pane.dataset.view !== target;

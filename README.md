@@ -1,14 +1,14 @@
 # Yimin Wang (`yimin0418.github.io`)
 
-Bilingual (`EN` / `中文`) personal academic homepage designed with Apple Human Interface Guidelines and harmonized with the `@yimin0418` GitHub Profile visual language.
+Bilingual (`EN` / `中文`) personal academic homepage built with Apple Human Interface Guidelines in a light, monochrome editorial style.
 
 ## Features
 
 - **Zero external dependencies**: Pure HTML, CSS, and vanilla JavaScript — no external font CDNs, icon requests, or build toolchains required.
-- **Bilingual (`EN` / `中文`)**: Instant toggle via the toolbar segmented control with `localStorage` persistence and `?lang=zh` / `?lang=en` query support.
-- **Light-by-default appearance**: Defaults to a crisp Apple Light aesthetic across all devices, with Increased Contrast (`prefers-contrast`), Reduced Transparency (`prefers-reduced-transparency`), and Reduced Motion (`prefers-reduced-motion`) support.
-- **Two-layer Apple HIG layout**: Standard grouped surfaces for centered editorial content; Liquid Glass reserved strictly for floating navigation (top navigation bar on `>= 720px`, floating bottom Tab Bar on `< 720px`).
-- **Single-file content editing**: All English and Chinese copy, research placeholders, notes, and links live in `content.js`.
+- **Four focused views**: Tabbed navigation across **Home** (bio & recent updates), **Research** (filterable cards with Abstract/BibTeX modal sheets), **Notes** (inline expandable disclosure rows), and **Profile** (education, experience & contact).
+- **Bilingual (`EN` / `中文`)**: Instant toggle via the top bar segmented control with `localStorage` persistence and `?lang=zh` / `?lang=en` query support.
+- **Monochrome Apple HIG design**: Light-by-default carbon ink (`#1d1d1f`) on grouped Apple surfaces (`#f2f2f7` / `#ffffff`), Liquid Glass floating navigation (`>= 720px` top bar, `< 720px` bottom tab bar), and full support for Increased Contrast, Reduced Transparency, and Reduced Motion.
+- **Single-file content editing**: All English and Chinese copy, placeholders, and links live in `content.js`.
 
 ## Local Preview
 
@@ -21,13 +21,6 @@ Then open `http://localhost:8000` in your browser.
 ## How to Customize
 
 Open `content.js`:
-- **Avatar**: Place a square photo at `assets/avatar.jpg` and set `SITE_PROFILE.avatarUrl = "assets/avatar.jpg"`.
-- **CV**: Place your resume at `assets/cv.pdf` and set `SITE_PROFILE.cvUrl = "assets/cv.pdf"`.
-- **Papers, Projects, Notes, News**: Edit the `en` and `zh-Hans` objects directly and remove `placeholder: true` as items mature.
-
-## Deploy to GitHub Pages
-
-1. Create a public GitHub repository named `yimin0418.github.io`.
-2. Push this directory to `main`.
-3. Enable **Settings → Pages → Deploy from a branch (`main` / root)**.
-4. Your site will go live at `https://yimin0418.github.io`.
+- **Avatar & Favicon**: Replace `assets/avatar.jpg` and `assets/favicon.png`.
+- **CV & Google Scholar**: Add `assets/cv.pdf` and set `SITE_PROFILE.cvUrl` / `SITE_PROFILE.scholarUrl`.
+- **Papers, Projects, Notes, Updates**: Edit the `en` and `zh-Hans` objects directly as real outputs mature.
