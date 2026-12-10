@@ -59,8 +59,9 @@
   --space-10: 40px;
 
   /* Typography — System fonts only (no embedded SF/NY files, typography.md › Using system fonts) */
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --font: var(--font-serif);
+  --font-zh-ui: "New York", "Iowan Old Style", Georgia, "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* iOS Dynamic Type scale — Large default (typography.md › Specifications) */
@@ -138,6 +139,7 @@ body {
 }
 
 html[lang="zh-Hans"] body {
+  font-family: var(--font-zh-ui);
   line-height: 1.65;
 }
 
@@ -907,15 +909,15 @@ html[lang="en"] .detail-heading {
 
 .hero-bio,
 .hero-collab {
-  font-family: var(--font);
-  font-size: var(--text-callout);
-  line-height: 1.68;
+  font-size: 1.03125rem;
+  line-height: 1.72;
   color: var(--label);
   margin: 0 0 var(--space-4);
 }
 
 html[lang="zh-Hans"] .hero-bio,
 html[lang="zh-Hans"] .hero-collab {
+  font-size: var(--text-callout);
   line-height: 1.78;
 }
 
