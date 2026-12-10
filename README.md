@@ -6,7 +6,7 @@ Bilingual (`EN` / `中文`) personal academic homepage designed with Apple Human
 
 - **Zero external dependencies**: Pure HTML, CSS, and vanilla JavaScript — no external font CDNs, icon requests, or build toolchains required.
 - **Bilingual (`EN` / `中文`)**: Instant toggle via the toolbar segmented control with `localStorage` persistence and `?lang=zh` / `?lang=en` query support.
-- **System-adaptive appearance**: Automatically follows system Light/Dark Mode (`prefers-color-scheme`), Increased Contrast (`prefers-contrast`), Reduced Transparency (`prefers-reduced-transparency`), and Reduced Motion (`prefers-reduced-motion`).
+- **Light-by-default appearance**: Defaults to a crisp Apple Light aesthetic across all devices, with Increased Contrast (`prefers-contrast`), Reduced Transparency (`prefers-reduced-transparency`), and Reduced Motion (`prefers-reduced-motion`) support.
 - **Two-layer Apple HIG layout**: Standard grouped surfaces for content; Liquid Glass reserved strictly for floating navigation (Sidebar on `>= 900px`, floating bottom Tab Bar on `< 900px`, and sticky Toolbar).
 - **Single-file content editing**: All English and Chinese copy, research placeholders, notes, and links live in `content.js`.
 
