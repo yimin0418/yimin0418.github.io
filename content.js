@@ -13,7 +13,7 @@ window.SITE_PROFILE = {
   email: "wyimin0418@gmail.com",
   githubHandle: "@yimin0418",
   githubUrl: "https://github.com/yimin0418",
-  avatarUrl: "",     // Optional: e.g. "assets/avatar.jpg"
+  avatarUrl: "assets/avatar.jpg",
   monogram: "YW",
   cvUrl: "",         // Optional: e.g. "assets/cv.pdf"
   scholarUrl: "",    // Optional: e.g. "https://scholar.google.com/citations?user=..."
@@ -37,10 +37,12 @@ window.SITE_CONTENT = {
     },
 
     hero: {
-      name: "Yimin Wang",
-      affiliation: "Computer Science Undergraduate · Shanghai University of Electric Power",
+      brandName: "Yimin Wang",
+      name: "Yimin Wang (王溢敏)",
+      affiliation: "CS Undergrad @ SUEP",
       bio: "I am a Computer Science undergraduate at Shanghai University of Electric Power. My research interests lie in Video Understanding and Recursive Self-Improvement—studying how multimodal systems perceive long-horizon temporal dynamics and continually refine their own reasoning.",
-      status: "Open to research collaborations and discussions",
+      collabLead: "I welcome research collaborations and discussions.",
+      collabTail: "Feel free to reach out at",
       interests: [
         "Video Understanding",
         "Recursive Self-Improvement",
@@ -48,10 +50,10 @@ window.SITE_CONTENT = {
       ],
       emailAction: "Email Me",
       copyEmailAction: "Copy Email",
-      copiedEmailAction: "Email Copied",
+      copiedEmailAction: "Copied",
       githubLink: "GitHub (@yimin0418)",
-      cvLink: "Download CV (PDF)",
-      cvPlaceholder: "CV (PDF · Soon)",
+      cvLink: "Curriculum Vitae",
+      cvPlaceholder: "Curriculum Vitae · Soon",
       scholarLink: "Google Scholar",
       scholarPlaceholder: "Google Scholar (Soon)",
     },
@@ -277,10 +279,12 @@ window.SITE_CONTENT = {
     },
 
     hero: {
-      name: "王溢敏",
-      affiliation: "上海电力大学 · 计算机科学与技术本科生",
+      brandName: "王溢敏",
+      name: "王溢敏 (Yimin Wang)",
+      affiliation: "本科在读 · 上海电力大学",
       bio: "我是上海电力大学计算机科学与技术专业在读本科生。我的研究兴趣集中在视频理解（Video Understanding）与递归自我改进（Recursive Self-Improvement）——探索多模态系统如何感知长时序动态，并在推理过程中持续自我反思与演化。",
-      status: "欢迎科研交流、项目合作与学术探讨",
+      collabLead: "欢迎科研交流与合作探讨。",
+      collabTail: "如有相关研究想法或合作意向，欢迎致信",
       interests: [
         "视频理解",
         "递归自我改进",
@@ -288,10 +292,10 @@ window.SITE_CONTENT = {
       ],
       emailAction: "发送邮件",
       copyEmailAction: "复制邮箱",
-      copiedEmailAction: "已复制邮箱",
+      copiedEmailAction: "已复制",
       githubLink: "GitHub (@yimin0418)",
-      cvLink: "下载简历 (PDF)",
-      cvPlaceholder: "个人简历（待补充）",
+      cvLink: "个人简历",
+      cvPlaceholder: "个人简历 · 待补充",
       scholarLink: "Google Scholar",
       scholarPlaceholder: "Google Scholar（待补充）",
     },

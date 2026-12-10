@@ -139,7 +139,7 @@
     });
 
     // Top bar identity & navigation
-    document.getElementById("topbar-name").textContent = t.hero.name;
+    document.getElementById("topbar-name").textContent = t.hero.brandName;
 
     const navLabels = {
       overview: t.nav.overview,
@@ -161,38 +161,39 @@
   function renderHero(t) {
     const avatarSlot = document.getElementById("avatar-slot");
     if (PROFILE.avatarUrl) {
-      avatarSlot.innerHTML = `<img src="${escapeHtml(PROFILE.avatarUrl)}" alt="${escapeHtml(t.hero.name)}">`;
+      avatarSlot.innerHTML = `<img src="${escapeHtml(PROFILE.avatarUrl)}" alt="${escapeHtml(t.hero.brandName)}">`;
     } else {
       avatarSlot.innerHTML = `<span class="avatar-monogram" aria-hidden="true">${escapeHtml(PROFILE.monogram)}</span>`;
     }
 
     document.getElementById("hero-name").textContent = t.hero.name;
     document.getElementById("hero-affiliation").textContent = t.hero.affiliation;
+
+    const cvWrap = document.getElementById("hero-cv-wrap");
+    cvWrap.innerHTML = PROFILE.cvUrl
+      ? `<a class="btn-cv" href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(t.hero.cvLink)}</span>${ICONS.arrowUpRight}</a>`
+      : `<a class="btn-cv btn-cv--muted" href="#profile"><span>${escapeHtml(t.hero.cvPlaceholder)}</span></a>`;
+
     document.getElementById("hero-bio").textContent = t.hero.bio;
-    document.getElementById("hero-status").innerHTML = `${ICONS.spark}<span>${escapeHtml(t.hero.status)}</span>`;
+    const period = currentLang === "zh-Hans" ? "。" : ".";
+    document.getElementById("hero-collab").innerHTML =
+      `<strong>${escapeHtml(t.hero.collabLead)}</strong> ${escapeHtml(t.hero.collabTail)} <a href="mailto:${escapeHtml(PROFILE.email)}">${escapeHtml(PROFILE.email)}</a>${period}`;
 
     document.getElementById("interest-tags").innerHTML = t.hero.interests
       .map((item) => `<li class="interest-tag">${escapeHtml(item)}</li>`)
       .join("");
 
-    const emailBtn = document.getElementById("btn-email");
-    emailBtn.href = `mailto:${PROFILE.email}`;
-    emailBtn.innerHTML = `${ICONS.mail}<span>${escapeHtml(t.hero.emailAction)}</span>`;
+    const scholarItem = PROFILE.scholarUrl
+      ? `<a class="icon-circle" href="${escapeHtml(PROFILE.scholarUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t.hero.scholarLink)}" title="${escapeHtml(t.hero.scholarLink)}">${ICONS.graduation}</a>`
+      : `<span class="icon-circle icon-circle--muted" role="img" aria-label="${escapeHtml(t.hero.scholarPlaceholder)}" title="${escapeHtml(t.hero.scholarPlaceholder)}">${ICONS.graduation}</span>`;
 
-    const copyBtn = document.getElementById("btn-copy-email");
-    copyBtn.innerHTML = `${ICONS.copy}<span>${escapeHtml(t.hero.copyEmailAction)}</span>`;
-
-    const links = [
-      `<a class="hero-link" href="mailto:${escapeHtml(PROFILE.email)}">${ICONS.mail}<span class="t-mono">${escapeHtml(PROFILE.email)}</span></a>`,
-      `<a class="hero-link" href="${escapeHtml(PROFILE.githubUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${escapeHtml(t.hero.githubLink)}</span></a>`,
-      PROFILE.cvUrl
-        ? `<a class="hero-link" href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.fileText}<span>${escapeHtml(t.hero.cvLink)}</span></a>`
-        : `<span class="hero-link hero-link--muted">${ICONS.fileText}<span>${escapeHtml(t.hero.cvPlaceholder)}</span></span>`,
-      PROFILE.scholarUrl
-        ? `<a class="hero-link" href="${escapeHtml(PROFILE.scholarUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.graduation}<span>${escapeHtml(t.hero.scholarLink)}</span></a>`
-        : `<span class="hero-link hero-link--muted">${ICONS.graduation}<span>${escapeHtml(t.hero.scholarPlaceholder)}</span></span>`,
-    ];
-    document.getElementById("hero-links").innerHTML = links.join("");
+    document.getElementById("hero-social-row").innerHTML = `
+      ${scholarItem}
+      <a class="icon-circle" href="${escapeHtml(PROFILE.githubUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t.hero.githubLink)}" title="${escapeHtml(t.hero.githubLink)}">${ICONS.github}</a>
+      <a class="icon-circle" href="mailto:${escapeHtml(PROFILE.email)}" aria-label="${escapeHtml(t.hero.emailAction)} (${escapeHtml(PROFILE.email)})" title="${escapeHtml(t.hero.emailAction)}: ${escapeHtml(PROFILE.email)}">${ICONS.mail}</a>
+      <button type="button" class="icon-circle" id="btn-copy-email" aria-label="${escapeHtml(t.hero.copyEmailAction)}" title="${escapeHtml(t.hero.copyEmailAction)}: ${escapeHtml(PROFILE.email)}">${ICONS.copy}</button>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">${escapeHtml(t.hero.copiedEmailAction)}</span>
+    `;
   }
 
   function renderUpdates(t) {
@@ -463,16 +464,18 @@
     renderAll();
   });
 
-  document.getElementById("btn-copy-email").addEventListener("click", async (event) => {
-    const btn = event.currentTarget;
-    const t = CONTENT[currentLang];
+  document.getElementById("hero-social-row").addEventListener("click", async (event) => {
+    const btn = event.target.closest("#btn-copy-email");
+    if (!btn) return;
+    const feedback = document.getElementById("copy-feedback");
     const ok = await copyText(PROFILE.email);
     if (!ok) return;
-    btn.innerHTML = `${ICONS.check}<span>${escapeHtml(t.hero.copiedEmailAction)}</span>`;
+    btn.innerHTML = ICONS.check;
+    if (feedback) feedback.classList.add("is-visible");
     clearTimeout(copyEmailTimer);
     copyEmailTimer = setTimeout(() => {
-      const latest = CONTENT[currentLang];
-      btn.innerHTML = `${ICONS.copy}<span>${escapeHtml(latest.hero.copyEmailAction)}</span>`;
+      btn.innerHTML = ICONS.copy;
+      if (feedback) feedback.classList.remove("is-visible");
     }, 2200);
   });
 

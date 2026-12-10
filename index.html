@@ -19,7 +19,6 @@
     <header class="topbar glass">
       <div class="topbar-inner">
         <a class="topbar-brand" href="#overview" data-section-link="overview">
-          <span class="brand-monogram" aria-hidden="true">YW</span>
           <span class="brand-name" id="topbar-name">Yimin Wang</span>
         </a>
 
@@ -44,32 +43,25 @@
       <!-- Section 1: Overview & Recent Updates -->
       <section class="section" id="overview" data-section aria-labelledby="hero-name">
         <article class="card hero-card">
-          <div class="hero-top">
-            <div class="hero-identity">
-              <div class="avatar-slot" id="avatar-slot">
-                <span class="avatar-monogram" aria-hidden="true">YW</span>
-              </div>
-              <div class="hero-titles">
-                <h1 class="t-large-title" id="hero-name">Yimin Wang</h1>
-                <p class="hero-affiliation" id="hero-affiliation">Computer Science Undergraduate · Shanghai University of Electric Power</p>
-              </div>
+          <div class="hero-aside">
+            <div class="avatar-frame" id="avatar-slot">
+              <img src="assets/avatar.jpg" alt="Yimin Wang">
             </div>
+            <h1 class="hero-name" id="hero-name">Yimin Wang (王溢敏)</h1>
+            <p class="hero-affiliation" id="hero-affiliation">CS Undergrad @ SUEP</p>
+            <div class="hero-cv-wrap" id="hero-cv-wrap"></div>
           </div>
 
-          <div class="hero-status" id="hero-status"></div>
+          <div class="hero-main">
+            <p class="hero-bio" id="hero-bio">
+              I am a Computer Science undergraduate at Shanghai University of Electric Power. My research interests lie in Video Understanding and Recursive Self-Improvement—studying how multimodal systems perceive long-horizon temporal dynamics and continually refine their own reasoning.
+            </p>
+            <p class="hero-collab" id="hero-collab"></p>
 
-          <p class="hero-bio" id="hero-bio">
-            I am a Computer Science undergraduate at Shanghai University of Electric Power. My research interests lie in Video Understanding and Recursive Self-Improvement—studying how multimodal systems perceive long-horizon temporal dynamics and continually refine their own reasoning.
-          </p>
+            <ul class="interest-tags" id="interest-tags" aria-label="Research Interests"></ul>
 
-          <ul class="interest-tags" id="interest-tags" aria-label="Research Interests"></ul>
-
-          <div class="hero-actions">
-            <a class="btn btn--prominent" id="btn-email" href="mailto:wyimin0418@gmail.com">Email Me</a>
-            <button type="button" class="btn btn--tinted" id="btn-copy-email">Copy Email</button>
+            <div class="hero-social-row" id="hero-social-row"></div>
           </div>
-
-          <div class="hero-links" id="hero-links"></div>
         </article>
 
         <h2 class="list-section-header" id="updates-header">Recent Updates</h2>
