@@ -67,7 +67,7 @@
       </svg>`,
   };
 
-  const VALID_VIEWS = ["home", "research", "notes"];
+  const VALID_VIEWS = ["home", "research", "notes", "profile"];
 
   let currentLang = resolveInitialLang();
   let currentView = resolveInitialView();
@@ -155,6 +155,7 @@
       home: t.nav.home,
       research: t.nav.research,
       notes: t.nav.notes,
+      profile: t.nav.profile,
     };
     document.querySelectorAll("[data-nav-label]").forEach((el) => {
       el.textContent = navLabels[el.dataset.navLabel] || "";
@@ -164,7 +165,7 @@
     renderUpdates(t);
     renderResearch(t);
     renderNotes(t);
-    renderFooter(t);
+    renderProfile(t);
   }
 
   function renderHero(t) {
@@ -181,7 +182,7 @@
     const cvWrap = document.getElementById("hero-cv-wrap");
     cvWrap.innerHTML = PROFILE.cvUrl
       ? `<a class="btn-cv" href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(t.hero.cvLink)}</span>${ICONS.arrowUpRight}</a>`
-      : `<span class="btn-cv btn-cv--muted" aria-disabled="true"><span>${escapeHtml(t.hero.cvPlaceholder)}</span></span>`;
+      : `<a class="btn-cv btn-cv--muted" href="#profile"><span>${escapeHtml(t.hero.cvPlaceholder)}</span></a>`;
 
     document.getElementById("hero-bio").textContent = t.hero.bio;
     const period = currentLang === "zh-Hans" ? "。" : ".";
@@ -325,9 +326,75 @@
       .join("");
   }
 
-  function renderFooter(t) {
-    document.getElementById("colophon-left").textContent = t.footer.colophonLeft;
-    document.getElementById("colophon-right").textContent = t.footer.colophonRight;
+  function renderProfile(t) {
+    document.getElementById("profile-title").textContent = t.profile.title;
+    document.getElementById("profile-subtitle").textContent = t.profile.subtitle;
+
+    document.getElementById("education-header").textContent = t.profile.educationHeader;
+    document.getElementById("education-list").innerHTML = t.profile.education
+      .map(
+        (edu) => `
+      <li class="list-item">
+        <div class="list-row">
+          <div class="list-row-main">
+            <div class="list-row-title list-row-title--serif">${escapeHtml(edu.institution)}</div>
+            <div class="list-row-meta">
+              <span>${escapeHtml(edu.degree)}</span>
+              <span aria-hidden="true">·</span>
+              <span class="t-mono">${escapeHtml(edu.period)}</span>
+            </div>
+            <div class="list-row-meta">${escapeHtml(edu.detail)}</div>
+          </div>
+        </div>
+      </li>`
+      )
+      .join("");
+
+    document.getElementById("experience-header").textContent = t.profile.experienceHeader;
+    document.getElementById("experience-list").innerHTML = t.profile.experience
+      .map(
+        (exp) => `
+      <li class="list-item">
+        <div class="list-row">
+          <div class="list-row-main">
+            <div class="list-row-title">${escapeHtml(exp.title)}</div>
+            <div class="list-row-meta">${escapeHtml(exp.subtitle)}</div>
+          </div>
+          <span class="pill">${ICONS.draft}<span>${escapeHtml(exp.period)}</span></span>
+        </div>
+      </li>`
+      )
+      .join("");
+
+    document.getElementById("connect-header").textContent = t.profile.connectHeader;
+    const cvRow = PROFILE.cvUrl
+      ? `<a class="list-row" href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer">
+           <span class="list-row-title">${escapeHtml(t.profile.connectCvLabel)}</span>
+           <span class="list-row-trailing t-accent">${escapeHtml(t.profile.connectCvStatusReady)}${ICONS.arrowUpRight}</span>
+         </a>`
+      : `<div class="list-row">
+           <span class="list-row-title">${escapeHtml(t.profile.connectCvLabel)}</span>
+           <span class="pill">${ICONS.draft}<span>${escapeHtml(t.profile.connectCvStatusSoon)}</span></span>
+         </div>`;
+
+    document.getElementById("connect-list").innerHTML = `
+      <li class="list-item">
+        <a class="list-row" href="mailto:${escapeHtml(PROFILE.email)}">
+          <span class="list-row-title">${escapeHtml(t.profile.connectEmailLabel)}</span>
+          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.email)}${ICONS.chevronRight}</span>
+        </a>
+      </li>
+      <li class="list-item">
+        <a class="list-row" href="${escapeHtml(PROFILE.githubUrl)}" target="_blank" rel="noopener noreferrer">
+          <span class="list-row-title">${escapeHtml(t.profile.connectGithubLabel)}</span>
+          <span class="list-row-trailing t-mono t-accent">${escapeHtml(PROFILE.githubHandle)}${ICONS.chevronRight}</span>
+        </a>
+      </li>
+      <li class="list-item">${cvRow}</li>
+    `;
+
+    document.getElementById("colophon-left").textContent = t.profile.colophonLeft;
+    document.getElementById("colophon-right").textContent = t.profile.colophonRight;
   }
 
   // ---------- Modal Sheet Controller (sheets.md: single modal sheet at a time) ----------

@@ -901,13 +901,6 @@ html[lang="en"] .note-drawer-heading {
 
 .btn-cv--muted {
   color: var(--label-2);
-  cursor: default;
-  box-shadow: none;
-}
-
-.btn-cv--muted:hover {
-  background: var(--bg-cell);
-  border-color: var(--separator);
 }
 
 .btn-cv svg {
