@@ -24,23 +24,16 @@ window.SITE_CONTENT = {
     langCode: "en",
     pageTitle: "Yimin Wang — Homepage",
     skipToContent: "Skip to Main Content",
-    sidebarLabel: "Section Navigation",
+    navLabel: "Section Navigation",
     tabbarLabel: "Main Sections",
     langGroupLabel: "Display Language",
-    toggleSidebarLabel: "Toggle Sidebar",
     closeLabel: "Close",
 
     nav: {
-      sectionsTitle: "Sections",
-      linksTitle: "Links",
       overview: "Overview",
       research: "Research",
       notes: "Notes",
       profile: "Profile",
-      email: "Email",
-      github: "GitHub",
-      cv: "Curriculum Vitae",
-      cvSoon: "Soon",
     },
 
     hero: {
@@ -58,9 +51,9 @@ window.SITE_CONTENT = {
       copiedEmailAction: "Email Copied",
       githubLink: "GitHub (@yimin0418)",
       cvLink: "Download CV (PDF)",
-      cvPlaceholder: "CV (PDF · To Be Added)",
+      cvPlaceholder: "CV (PDF · Soon)",
       scholarLink: "Google Scholar",
-      scholarPlaceholder: "Google Scholar (To Be Added)",
+      scholarPlaceholder: "Google Scholar (Soon)",
     },
 
     updates: {
@@ -271,23 +264,16 @@ window.SITE_CONTENT = {
     langCode: "zh-Hans",
     pageTitle: "王溢敏 (Yimin Wang) — 个人主页",
     skipToContent: "跳至主要内容",
-    sidebarLabel: "页面导航",
+    navLabel: "页面导航",
     tabbarLabel: "主导航",
     langGroupLabel: "显示语言",
-    toggleSidebarLabel: "显示或隐藏侧边栏",
     closeLabel: "关闭",
 
     nav: {
-      sectionsTitle: "导航",
-      linksTitle: "常用链接",
       overview: "概览",
       research: "研究",
       notes: "笔记",
       profile: "履历",
-      email: "电子邮箱",
-      github: "GitHub",
-      cv: "个人简历",
-      cvSoon: "待补充",
     },
 
     hero: {
@@ -305,9 +291,9 @@ window.SITE_CONTENT = {
       copiedEmailAction: "已复制邮箱",
       githubLink: "GitHub (@yimin0418)",
       cvLink: "下载简历 (PDF)",
-      cvPlaceholder: "个人简历 (PDF · 待补充)",
+      cvPlaceholder: "个人简历（待补充）",
       scholarLink: "Google Scholar",
-      scholarPlaceholder: "Google Scholar (待补充)",
+      scholarPlaceholder: "Google Scholar（待补充）",
     },
 
     updates: {

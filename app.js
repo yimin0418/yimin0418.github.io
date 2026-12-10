@@ -128,10 +128,9 @@
 
     // Accessibility labels & static chrome
     document.getElementById("skip-link").textContent = t.skipToContent;
-    document.getElementById("sidebar").setAttribute("aria-label", t.sidebarLabel);
+    document.getElementById("topnav").setAttribute("aria-label", t.navLabel);
     document.getElementById("tabbar").setAttribute("aria-label", t.tabbarLabel);
     document.getElementById("lang-segmented").setAttribute("aria-label", t.langGroupLabel);
-    document.getElementById("sidebar-toggle").setAttribute("aria-label", t.toggleSidebarLabel);
     document.getElementById("sheet-close").setAttribute("aria-label", t.closeLabel);
 
     // Language segmented control pressed state
@@ -139,12 +138,8 @@
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
     });
 
-    // Sidebar identity & navigation
-    document.getElementById("sidebar-name").textContent = t.hero.name;
-    document.getElementById("sidebar-handle").textContent = PROFILE.githubHandle;
-    document.getElementById("sidebar-sections-title").textContent = t.nav.sectionsTitle;
-    document.getElementById("sidebar-links-title").textContent = t.nav.linksTitle;
-    document.getElementById("toolbar-title").textContent = t.hero.name;
+    // Top bar identity & navigation
+    document.getElementById("topbar-name").textContent = t.hero.name;
 
     const navLabels = {
       overview: t.nav.overview,
@@ -155,23 +150,6 @@
     document.querySelectorAll("[data-nav-label]").forEach((el) => {
       el.textContent = navLabels[el.dataset.navLabel] || "";
     });
-
-    document.getElementById("sidebar-email-label").textContent = t.nav.email;
-    document.getElementById("sidebar-github-label").textContent = t.nav.github;
-    document.getElementById("sidebar-cv-label").textContent = t.nav.cv;
-    const sidebarCvLink = document.getElementById("sidebar-cv-link");
-    const sidebarCvTag = document.getElementById("sidebar-cv-tag");
-    if (PROFILE.cvUrl) {
-      sidebarCvLink.href = PROFILE.cvUrl;
-      sidebarCvLink.target = "_blank";
-      sidebarCvLink.rel = "noopener noreferrer";
-      sidebarCvTag.textContent = "PDF";
-    } else {
-      sidebarCvLink.href = "#profile";
-      sidebarCvLink.removeAttribute("target");
-      sidebarCvLink.removeAttribute("rel");
-      sidebarCvTag.textContent = t.nav.cvSoon;
-    }
 
     renderHero(t);
     renderUpdates(t);
@@ -205,6 +183,7 @@
     copyBtn.innerHTML = `${ICONS.copy}<span>${escapeHtml(t.hero.copyEmailAction)}</span>`;
 
     const links = [
+      `<a class="hero-link" href="mailto:${escapeHtml(PROFILE.email)}">${ICONS.mail}<span class="t-mono">${escapeHtml(PROFILE.email)}</span></a>`,
       `<a class="hero-link" href="${escapeHtml(PROFILE.githubUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${escapeHtml(t.hero.githubLink)}</span></a>`,
       PROFILE.cvUrl
         ? `<a class="hero-link" href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.fileText}<span>${escapeHtml(t.hero.cvLink)}</span></a>`
@@ -484,12 +463,6 @@
     renderAll();
   });
 
-  document.getElementById("sidebar-toggle").addEventListener("click", (event) => {
-    const split = document.getElementById("split-shell");
-    const collapsed = split.classList.toggle("sidebar-collapsed");
-    event.currentTarget.setAttribute("aria-expanded", String(!collapsed));
-  });
-
   document.getElementById("btn-copy-email").addEventListener("click", async (event) => {
     const btn = event.currentTarget;
     const t = CONTENT[currentLang];
@@ -552,9 +525,9 @@
     }, 2200);
   });
 
-  // ---------- Navigation Scroll-Spy & Sticky Toolbar Title ----------
+  // ---------- Navigation Scroll-Spy ----------
   function setActiveSection(sectionId) {
-    document.querySelectorAll("[data-section-link]").forEach((link) => {
+    document.querySelectorAll(".topnav [data-section-link], .tabbar [data-section-link]").forEach((link) => {
       if (link.dataset.sectionLink === sectionId) {
         link.setAttribute("aria-current", "page");
       } else {
@@ -583,19 +556,6 @@
       { rootMargin: "-18% 0px -62% 0px", threshold: [0.1, 0.35, 0.6] }
     );
     sections.forEach((sec) => observer.observe(sec));
-  }
-
-  // Reveal inline toolbar title only once the hero large title scrolls out of view (toolbars.md › Phone)
-  const heroTitle = document.getElementById("hero-name");
-  const toolbarTitle = document.getElementById("toolbar-title");
-  if ("IntersectionObserver" in window && heroTitle && toolbarTitle) {
-    const titleObserver = new IntersectionObserver(
-      (entries) => {
-        toolbarTitle.classList.toggle("is-visible", !entries[0].isIntersecting);
-      },
-      { threshold: 0 }
-    );
-    titleObserver.observe(heroTitle);
   }
 
   renderAll();
