@@ -30,7 +30,7 @@ window.SITE_CONTENT = {
     closeLabel: "Close",
 
     nav: {
-      overview: "Overview",
+      home: "Home",
       research: "Research",
       notes: "Notes",
       profile: "Profile",
@@ -272,7 +272,7 @@ window.SITE_CONTENT = {
     closeLabel: "关闭",
 
     nav: {
-      overview: "概览",
+      home: "主页",
       research: "研究",
       notes: "笔记",
       profile: "履历",

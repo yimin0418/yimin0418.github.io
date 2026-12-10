@@ -67,11 +67,20 @@
       </svg>`,
   };
 
+  const VALID_VIEWS = ["home", "research", "notes", "profile"];
+
   let currentLang = resolveInitialLang();
+  let currentView = resolveInitialView();
   let currentFilter = "all";
   let currentSheetBibtex = "";
   let copyEmailTimer = null;
   let copyBibtexTimer = null;
+
+  function resolveInitialView() {
+    const raw = window.location.hash.replace(/^#/, "").toLowerCase();
+    if (VALID_VIEWS.includes(raw)) return raw;
+    return "home";
+  }
 
   function resolveInitialLang() {
     const params = new URLSearchParams(window.location.search);
@@ -142,7 +151,7 @@
     document.getElementById("topbar-name").textContent = t.hero.brandName;
 
     const navLabels = {
-      overview: t.nav.overview,
+      home: t.nav.home,
       research: t.nav.research,
       notes: t.nav.notes,
       profile: t.nav.profile,
@@ -528,38 +537,51 @@
     }, 2200);
   });
 
-  // ---------- Navigation Scroll-Spy ----------
-  function setActiveSection(sectionId) {
-    document.querySelectorAll(".topnav [data-section-link], .tabbar [data-section-link]").forEach((link) => {
-      if (link.dataset.sectionLink === sectionId) {
+  // ---------- Tabbed View Router (One Focused View per Tab) ----------
+  function showView(viewId, { updateHash = false, scrollTop = true } = {}) {
+    const target = VALID_VIEWS.includes(viewId) ? viewId : "home";
+    currentView = target;
+
+    document.querySelectorAll("section[data-view]").forEach((pane) => {
+      pane.hidden = pane.dataset.view !== target;
+    });
+
+    document.querySelectorAll(".topnav [data-view-link], .tabbar [data-view-link]").forEach((link) => {
+      if (link.dataset.viewLink === target) {
         link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");
       }
     });
+
+    if (updateHash) {
+      const desiredHash = target === "home" ? "#home" : `#${target}`;
+      if (window.location.hash !== desiredHash) {
+        history.pushState(null, "", desiredHash);
+      }
+    }
+
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }
 
-  document.querySelectorAll("[data-section-link]").forEach((link) => {
-    link.addEventListener("click", () => {
-      setActiveSection(link.dataset.sectionLink);
-    });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    const target = link.getAttribute("href").slice(1).toLowerCase();
+    if (VALID_VIEWS.includes(target)) {
+      event.preventDefault();
+      showView(target, { updateHash: true, scrollTop: true });
+    }
   });
 
-  const sections = [...document.querySelectorAll("section[data-section]")];
-  if ("IntersectionObserver" in window && sections.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-18% 0px -62% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
-    sections.forEach((sec) => observer.observe(sec));
-  }
+  const syncViewFromHash = () => {
+    showView(resolveInitialView(), { updateHash: false, scrollTop: true });
+  };
+  window.addEventListener("hashchange", syncViewFromHash);
+  window.addEventListener("popstate", syncViewFromHash);
 
   renderAll();
+  showView(currentView, { updateHash: false, scrollTop: false });
 })();
