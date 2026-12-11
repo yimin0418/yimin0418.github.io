@@ -40,7 +40,7 @@ window.SITE_CONTENT = {
       brandName: "Yimin Wang",
       name: "Yimin Wang (王溢敏)",
       affiliation: "CS Undergrad @ SUEP",
-      bioHtml: 'I am a Computer Science undergraduate at Shanghai University of Electric Power. My research focuses on Video Understanding and Recursive Self-Improvement, with a particular interest in how multimodal systems perceive long-horizon temporal dynamics and continually refine their own reasoning. I have been working closely with <a href="https://shijian2001.github.io/" target="_blank" rel="noopener noreferrer">Shijian Wang</a>.',
+      bioHtml: 'I am a Computer Science undergraduate at Shanghai University of Electric Power. My research focuses on Video Understanding and Recursive Self-Improvement, with a particular interest in how multimodal systems perceive long-horizon temporal dynamics and continually refine their own reasoning. I work closely with <a href="https://shijian2001.github.io/" target="_blank" rel="noopener noreferrer">Shijian Wang</a>.',
       collabLead: "I welcome research collaborations and discussions.",
       collabTail: "Feel free to reach out at",
       interests: [
