@@ -921,6 +921,7 @@ html[lang="zh-Hans"] .hero-collab {
   line-height: 1.78;
 }
 
+.hero-bio a,
 .hero-collab a {
   color: var(--label);
   font-weight: 500;
@@ -929,6 +930,7 @@ html[lang="zh-Hans"] .hero-collab {
   text-underline-offset: 4px;
 }
 
+.hero-bio a:hover,
 .hero-collab a:hover {
   text-decoration-color: var(--label);
 }

@@ -40,7 +40,7 @@ window.SITE_CONTENT = {
       brandName: "Yimin Wang",
       name: "Yimin Wang (王溢敏)",
       affiliation: "CS Undergrad @ SUEP",
-      bio: "I am a Computer Science undergraduate at Shanghai University of Electric Power. My research interests lie in Video Understanding and Recursive Self-Improvement—studying how multimodal systems perceive long-horizon temporal dynamics and continually refine their own reasoning.",
+      bioHtml: 'I am a Computer Science undergraduate at Shanghai University of Electric Power. My research interests lie in Video Understanding and Recursive Self-Improvement—studying how multimodal systems perceive long-horizon temporal dynamics and continually refine their own reasoning. I also work closely with <a href="https://shijian2001.github.io/" target="_blank" rel="noopener noreferrer">Shijian Wang</a>.',
       collabLead: "I welcome research collaborations and discussions.",
       collabTail: "Feel free to reach out at",
       interests: [
@@ -271,7 +271,7 @@ window.SITE_CONTENT = {
       brandName: "王溢敏",
       name: "王溢敏 (Yimin Wang)",
       affiliation: "本科在读 · 上海电力大学",
-      bio: "我是上海电力大学计算机科学与技术专业在读本科生。我的研究兴趣集中在视频理解（Video Understanding）与递归自我改进（Recursive Self-Improvement）——探索多模态系统如何感知长时序动态，并在推理过程中持续自我反思与演化。",
+      bioHtml: '我是上海电力大学计算机科学与技术专业在读本科生。我的研究兴趣集中在视频理解（Video Understanding）与递归自我改进（Recursive Self-Improvement）——探索多模态系统如何感知长时序动态，并在推理过程中持续自我反思与演化。我也与 <a href="https://shijian2001.github.io/" target="_blank" rel="noopener noreferrer">Shijian Wang</a> 保持紧密合作。',
       collabLead: "欢迎科研交流与合作探讨。",
       collabTail: "如有相关研究想法或合作意向，欢迎致信",
       interests: [

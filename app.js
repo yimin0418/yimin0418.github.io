@@ -190,7 +190,7 @@
       ? `<a class="btn-cv" href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(t.hero.cvLink)}</span>${ICONS.arrowUpRight}</a>`
       : `<a class="btn-cv btn-cv--muted" href="#profile"><span>${escapeHtml(t.hero.cvPlaceholder)}</span></a>`;
 
-    document.getElementById("hero-bio").textContent = t.hero.bio;
+    document.getElementById("hero-bio").innerHTML = t.hero.bioHtml;
     const period = currentLang === "zh-Hans" ? "。" : ".";
     document.getElementById("hero-collab").innerHTML =
       `<strong>${escapeHtml(t.hero.collabLead)}</strong> ${escapeHtml(t.hero.collabTail)} <a href="mailto:${escapeHtml(PROFILE.email)}">${escapeHtml(PROFILE.email)}</a>${period}`;
